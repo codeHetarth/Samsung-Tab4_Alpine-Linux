@@ -1,36 +1,58 @@
 # Samsung Galaxy Tab 4 — Alpine Linux
 
-Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231) running Android 4.4.2.
+Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2). Another Term is the terminal that starts it. MovieBox is optional.
 
-Another Term is the terminal. Its PRoot build from before Android 5 starts Alpine inside the tablet, with current `apk` packages and a normal shell. The Android screen stays as it is. MovieBox is optional, for people who also want video.
+Play video at **720p H.264**, with VLC hardware acceleration **disabled**.
 
-The Alpine kit, the MovieBox source, VLC, and the scripts are in this repository. The factory firmware archive and the Rust compiler cache stay on the computer. GitHub cannot accept those files, and neither one is needed to install Alpine or MovieBox.
+## 1. Install Alpine from the computer
 
-## Two parts
+Plug in the tablet and turn on USB debugging. In Terminal:
 
-**Alpine.** A shell and `apk` on the tablet.
+```sh
+cd rootfs/anotherterm
+./install.sh
+```
 
-[Open the Alpine kit](rootfs/anotherterm/README.md)
+That installs Another Term and copies Alpine to the tablet. Details: [rootfs/anotherterm](rootfs/anotherterm/README.md).
 
-Plug in the tablet, run `./install.sh` from that folder, and save one Another Term favorite. Tapping it opens Alpine. The first tap installs the system. Later taps only open the shell.
+## 2. Open Alpine on the tablet
 
-**MovieBox.** Search for a film in Alpine and play it in VLC.
+In Another Term, create one favorite. Set **Execute** to only this line:
 
-[Open the MovieBox kit](MovieBox-Tui/tab4/README.md)
+```sh
+sh /sdcard/Download/alpine-kit/setup-alpine.sh
+```
 
-Install Alpine first. MovieBox adds VLC and a second favorite. Tapping that favorite opens MovieBox, with the player watcher already running.
+Tap the favorite. The first tap installs Alpine. Later taps only open the shell. The prompt is `#`.
 
-## This tablet
+## 3. Optional: MovieBox
 
-| | |
-| --- | --- |
-| Model | SM-T231, Galaxy Tab 4 7.0 3G |
-| System | Android 4.4.2, 32-bit ARM (`armeabi-v7a`) |
-| Alpine | 3.24.4, armv7, started from Another Term |
-| Video | VLC 3.7.2 `armeabi-v7a`, 720p H.264, hardware acceleration disabled |
+From the computer, with the tablet plugged in:
+
+```sh
+cd MovieBox-Tui/tab4
+./install.sh
+```
+
+That installs VLC and the play scripts. Details: [MovieBox-Tui/tab4](MovieBox-Tui/tab4/README.md).
+
+Then open the Alpine favorite once and run:
+
+```sh
+cp /sdcard/Download/moviebox/moviebox-tui /usr/local/bin/moviebox-tui
+chmod 755 /usr/local/bin/moviebox-tui
+```
+
+Create a second Another Term favorite. Set **Execute** to only this line:
+
+```sh
+sh /sdcard/Download/moviebox/start-moviebox.sh
+```
+
+Tap that favorite when you want MovieBox. It starts Alpine, MovieBox, and the VLC watcher. Leave the Alpine favorite closed.
 
 ## Credits
 
-MovieBox-TUI is not this project's work. The program in `MovieBox-Tui/` is taken from [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui), version 0.1.30. It stays under its own license, MIT OR Apache-2.0. Those license files are [MovieBox-Tui/LICENSE-MIT](MovieBox-Tui/LICENSE-MIT) and [MovieBox-Tui/LICENSE-APACHE](MovieBox-Tui/LICENSE-APACHE), and the copyright notice in them stays with the original authors. This repository adds the Tab 4 Alpine kit and the small playback change that writes a stream address for VLC.
+[Another Term](https://github.com/green-green-avk/AnotherTerm) is the terminal. [Alpine Linux](https://alpinelinux.org/) is the system. [VLC](https://www.videolan.org/) 3.7.2 `armeabi-v7a` in this repository is VideoLAN's unmodified build; [source](https://code.videolan.org/videolan/vlc-android/-/tags/3.7.2).
 
-[Another Term](https://github.com/green-green-avk/AnotherTerm) provides the terminal and the old PRoot. [Alpine Linux](https://alpinelinux.org/) is the system inside it. [VLC](https://www.videolan.org/) plays the video. The VLC package in this repository is VideoLAN's unmodified 3.7.2 build. Its source is at https://code.videolan.org/videolan/vlc-android/-/tags/3.7.2.
+MovieBox-TUI in `MovieBox-Tui/` comes from [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) 0.1.30, under MIT OR Apache-2.0. The license files are [LICENSE-MIT](MovieBox-Tui/LICENSE-MIT) and [LICENSE-APACHE](MovieBox-Tui/LICENSE-APACHE). This repository adds the Tab 4 kit and the playback change that hands the stream to VLC.
