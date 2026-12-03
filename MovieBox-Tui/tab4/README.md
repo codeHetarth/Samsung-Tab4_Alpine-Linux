@@ -19,10 +19,16 @@ https://code.videolan.org/videolan/vlc-android/-/tags/3.7.2
 
 Install the Tab 4 Alpine kit first and open its shell once, so Alpine exists on the tablet. Alpine does not need to be running for the next command.
 
-Plug in the tablet and, from this directory, run:
+Plug in the tablet. macOS and Linux, from this directory:
 
 ```sh
 ./install.sh
+```
+
+Windows, from this directory. This needs [Git Bash](https://git-scm.com/downloads):
+
+```bat
+bash install.sh
 ```
 
 That installs VLC and copies the scripts to `/sdcard/Download/moviebox/`.

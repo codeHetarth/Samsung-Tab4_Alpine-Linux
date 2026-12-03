@@ -18,10 +18,16 @@ This directory is the terminal and the PRoot build that still runs on Android 4.
 
 ## Start Alpine
 
-Plug in the tablet and, from this directory, run:
+Plug in the tablet and turn on USB debugging. macOS and Linux, from this directory:
 
 ```sh
 ./install.sh
+```
+
+Windows, from this directory. This needs [Git Bash](https://git-scm.com/downloads):
+
+```bat
+bash install.sh
 ```
 
 That installs Another Term, then copies the kit to `/sdcard/Download/alpine-kit/`. `install.sh` uses the files in `kit/` plus `app-redist-versioned-release.apk`.

@@ -1,16 +1,25 @@
 # Samsung Galaxy Tab 4 — Alpine Linux
 
-Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2). Another Term is the terminal that starts it. MovieBox is optional.
+Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2). Another Term is the terminal that starts it. MovieBox is optional. The computer can be Windows, macOS, or Linux. The tablet steps are the same for all three.
 
 Play video at **720p H.264**, with VLC hardware acceleration **disabled**.
 
 ## 1. Install Alpine from the computer
 
-Plug in the tablet and turn on USB debugging. In Terminal:
+Plug in the tablet and turn on USB debugging. Install [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) so the `adb` command exists. Open a terminal in this repository.
+
+macOS and Linux:
 
 ```sh
 cd rootfs/anotherterm
 ./install.sh
+```
+
+Windows, in PowerShell or Command Prompt. This needs [Git Bash](https://git-scm.com/downloads) so `bash` exists:
+
+```bat
+cd rootfs\anotherterm
+bash install.sh
 ```
 
 That installs Another Term and copies Alpine to the tablet. Details: [rootfs/anotherterm](rootfs/anotherterm/README.md).
@@ -27,11 +36,20 @@ Tap the favorite. The first tap installs Alpine. Later taps only open the shell.
 
 ## 3. Optional: MovieBox
 
-From the computer, with the tablet plugged in:
+From the computer, with the tablet plugged in.
+
+macOS and Linux:
 
 ```sh
 cd MovieBox-Tui/tab4
 ./install.sh
+```
+
+Windows:
+
+```bat
+cd MovieBox-Tui\tab4
+bash install.sh
 ```
 
 That installs VLC and the play scripts. Details: [MovieBox-Tui/tab4](MovieBox-Tui/tab4/README.md).
