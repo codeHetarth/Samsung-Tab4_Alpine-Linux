@@ -1,6 +1,6 @@
 # Samsung Galaxy Tab 4 — Alpine Linux
 
-Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2). Another Term is the terminal that starts it. MovieBox is optional. The computer can be Windows, macOS, or Linux. The tablet steps are the same for all three.
+Alpine Linux 3.24 on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2, Dega3g, 32-bit ARM (`armeabi-v7a`)). Another Term is the terminal that starts it. MovieBox is optional. The computer can be Windows, macOS, or Linux. The tablet steps are the same for all three.
 
 Play video at **720p H.264**, with VLC hardware acceleration **disabled**.
 
