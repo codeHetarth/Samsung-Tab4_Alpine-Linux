@@ -1,6 +1,6 @@
 # Samsung Galaxy Tab 4 — Alpine Linux
 
-Alpine Linux on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2), started from Another Term.
+Alpine Linux on a Samsung Galaxy Tab 4 7.0 (SM-T231, Android 4.4.2, Dega3g, 32-bit ARM (`armeabi-v7a`)), started from Another Term.
 
 This directory is the terminal and the PRoot build that still runs on Android 4.4, plus Alpine 3.24.4 for 32-bit ARM. Android 4.4 cannot run Termux. Another Term can, and Alpine inside it has current `apk` packages and modern TLS. The Android screen stays as it is. Alpine is a terminal.
 
