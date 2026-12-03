@@ -31,4 +31,6 @@ Install Alpine first. MovieBox adds VLC and a second favorite. Tapping that favo
 
 ## Credits
 
-[Another Term](https://github.com/green-green-avk/AnotherTerm) provides the terminal and the old PRoot. [Alpine Linux](https://alpinelinux.org/) is the system inside it. [MovieBox-TUI](https://github.com/mesamirh/MovieBox-Tui) searches for streams. [VLC](https://www.videolan.org/) plays them.
+MovieBox-TUI is not this project's work. The program in `MovieBox-Tui/` is taken from [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui), version 0.1.30. It stays under its own license, MIT OR Apache-2.0. Those license files are `MovieBox-Tui/LICENSE-MIT` and `MovieBox-Tui/LICENSE-APACHE`, and the copyright notice in them stays with the original authors. This repository adds the Tab 4 Alpine kit and the small playback change that writes a stream address for VLC.
+
+[Another Term](https://github.com/green-green-avk/AnotherTerm) provides the terminal and the old PRoot. [Alpine Linux](https://alpinelinux.org/) is the system inside it. [VLC](https://www.videolan.org/) plays the video. The VLC package in this repository is VideoLAN's unmodified 3.7.2 build. Its source is at https://code.videolan.org/videolan/vlc-android/-/tags/3.7.2.
